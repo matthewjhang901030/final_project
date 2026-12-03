@@ -11,6 +11,15 @@
     `git add . && git commit -m "feat(phase-X): <concise summary>" && git push -u origin main`
     before starting the next phase.
 
+### AUTONOMOUS VISUAL QA & 3-VIEWPORT RESPONSIVE PROTOCOL (MANDATORY)
+1. **Strict 3-Device Responsiveness:** Every UI component, navigation bar, card, and telemetry stat MUST adapt cleanly across:
+   - **Desktop / Laptop (`1440px`):** Full horizontal editorial layout.
+   - **Tablet (`768px`):** Adaptive multi-row header (`flex-wrap`), 2-column grids, and breathing room for bilingual labels (`EN` & `繁體中文`) so text never wraps awkwardly or squeezes vertically.
+   - **Mobile (`390px`):** Stacked/compact mobile navigation, single-column cards, touch-friendly controls, and `whitespace-nowrap` / proper grid sizing on stat counters so Traditional Chinese characters never break one-character-per-line.
+2. **Self-Test & Screenshot Inspection Loop:**
+   - Before stopping for user review on ANY phase, you MUST launch the live preview in the browser tool, interact with key controls (toggle `EN / 繁中`, switch between `01. 英語研習室` and `02. 三合一競技場`, and test phase features), and capture screenshots at **Desktop (`1440x900`)**, **Tablet (`768x1024`)**, and **Mobile (`390x844`)**.
+   - Critically inspect your own screenshots for any text overflow, vertical character wrapping, clipped headings, or overlapping elements. Fix every single visual defect autonomously before reporting completion.
+
 ## 2. DESIGN SYSTEM & BILINGUAL SUPPORT (MIDNIGHT EDITORIAL — EN / 繁體中文)
 - **Supported Languages (Strictly `EN` & `繁體中文` Only):**
   - Global **`EN / 繁中`** language toggle pill in the top navigation bar, persisted in `localStorage`, seamlessly switching the entire interface between **English (`EN`)** and **Traditional Chinese (`繁體中文`)**.
@@ -35,7 +44,7 @@ Maintain **strict visual separation** between `01. STUDIO STUDY` (`01. 英語研
   - Build top navigation separating `01. STUDIO STUDY` and `02. 3-GAME ARCADE`, global `EN / 繁中` language toggle, signature kinetic motifs, `localStorage` state manager (`locale`, `savedWords`, `arcadeStats`, `streakDays`, `reviewedCount`), and `Export JSON` / `Import JSON` backup controls.
 - **Phase 2 — `01. STUDIO STUDY` Workspace (`EN / 繁體中文`):**
   - Dataset of 16+ curated English–Traditional Chinese study items across `Vocabulary`, `Idioms & Phrasal`, and `Grammar Nuance` (`id`, `term`, `ipa`, `partOfSpeech`, `category`, `traditionalChineseMeaning`, `nuanceNote`, `exampleEn`, `exampleZh`, `nearSynonyms`).
-  - Category filters, 3D tilt + Y-axis flip flashcards, `window.speechSynthesis` (`en-US`) pronunciation, keyboard shortcuts (`Space` flip, `ArrowLeft/Right` navigate), and toggleable **Saved Deck** drawer (`Learning / 學習中` vs. `Mastered / 已精通`).
+  - Category filters, 3D tilt + Y-axis flip flashcards, `window.speechSynthesis` (`en-US`) pronunciation, keyboard shortcuts (`Space` flip, `ArrowLeft/Right` navigate), Lexical Constellation widget, and toggleable **Saved Deck** drawer (`All Saved / 全部收藏`, `Learning / 學習中`, `Mastered / 已精熟`).
 - **Phase 3 — Local AI Study Tutor Drawer (`EN / 繁體中文`):**
   - Slide-over drawer bound to the active flashcard with engine status badge, explaining nuances, usage, and feedback clearly in **Traditional Chinese (`繁體中文`) & English (`EN`)**.
   - **Tier 1:** Chrome Built-in AI (`window.ai?.languageModel` / `self.ai?.languageModel`).

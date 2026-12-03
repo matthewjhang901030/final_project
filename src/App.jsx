@@ -3,7 +3,7 @@ import { StudioProvider, useStudio } from './context/StudioContext';
 import CustomCursor from './components/motifs/CustomCursor';
 import TopNavigation from './components/layout/TopNavigation';
 import HeroSpatialVisual from './components/motifs/HeroSpatialVisual';
-import StudioStudyPlaceholder from './components/views/StudioStudyPlaceholder';
+import StudioStudyWorkspace from './components/views/StudioStudyWorkspace';
 import ArcadePlaceholder from './components/views/ArcadePlaceholder';
 import ToastBanner from './components/layout/ToastBanner';
 
@@ -38,7 +38,7 @@ function GazeShell() {
               onSwitchToArcade={() => handleSwitchZone('arcade')}
               onScrollToWorkspace={handleScrollToWorkspace}
             />
-            <StudioStudyPlaceholder />
+            <StudioStudyWorkspace />
           </div>
         ) : (
           <div key="zone-arcade" className="zone-enter">
