@@ -5,6 +5,7 @@ import {
   Bookmark,
   CheckCircle2,
   Sparkles,
+  Bot,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ export default function Flashcard3D({
   onFlip,
   onPrev,
   onNext,
+  onOpenAiTutor,
 }) {
   const { locale, t, savedWords, upsertSavedWord, removeSavedWord, showToast } = useStudio();
   const isZh = locale === 'zh-TW';
@@ -278,6 +280,20 @@ export default function Flashcard3D({
                     <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                     <span>{t.studio.masteredLabel}</span>
                   </button>
+
+                  {onOpenAiTutor && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpenAiTutor('nuance');
+                      }}
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-mint/40 bg-mint/10 px-3 py-1.5 font-mono text-xs text-mint transition hover:bg-mint hover:text-midnight"
+                    >
+                      <Bot className="h-3.5 w-3.5 shrink-0" />
+                      <span>{t.studio.openAiTutorBtn}</span>
+                    </button>
+                  )}
                 </div>
 
                 <span className="whitespace-nowrap font-mono text-[11px] text-slateMuted">
